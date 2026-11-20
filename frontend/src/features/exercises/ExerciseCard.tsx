@@ -9,26 +9,16 @@ type ExerciseCardProps = {
   topicName?: string
 }
 
-function ExerciseCard({
-  exercise,
-  seriesName,
-  subjectName,
-  topicName,
-}: ExerciseCardProps) {
-  const context = [seriesName, subjectName, topicName]
-    .filter(Boolean)
-    .join(' · ')
-
+function ExerciseCard({ exercise }: ExerciseCardProps) {
   return (
-    <article className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+    <article className="py-4 sm:py-5">
       <div className="flex flex-wrap items-center gap-2 text-xs">
         <span className="rounded-full bg-slate-100 px-2.5 py-1 font-medium text-slate-700">
-          {exercise.exam.year}
+          Bac {exercise.exam.year}
         </span>
         <span className="rounded-full bg-blue-50 px-2.5 py-1 font-medium text-blue-700">
           {sessionLabels[exercise.exam.session]}
         </span>
-        {context && <span className="text-slate-500">{context}</span>}
       </div>
 
       <h2 className="mt-3 text-base font-semibold text-slate-900 sm:text-lg">

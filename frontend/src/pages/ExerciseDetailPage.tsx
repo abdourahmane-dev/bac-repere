@@ -26,7 +26,7 @@ function ExerciseDetailPage() {
           to="/"
           className="text-sm font-medium text-blue-700 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
         >
-          ← Retour à la recherche
+          Retour à la recherche
         </Link>
         <h1 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
           Exercice introuvable
@@ -48,17 +48,17 @@ function ExerciseDetailPage() {
     <section className="max-w-3xl">
       <Link
         to={`/exercices?${resultsParams.toString()}`}
-        className="text-sm font-medium text-blue-700 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+        className="text-sm font-medium text-blue-700 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
       >
-        ← Retour aux exercices
+        Retour aux exercices
       </Link>
 
-      <p className="mt-4 text-sm font-medium text-blue-700">
-        BAC {exercise.exam.series.name} — {exercise.exam.subject.name} —{' '}
+      <p className="mt-6 text-sm font-medium text-blue-700">
+        BAC {exercise.exam.series.name} | {exercise.exam.subject.name} | {' '}
         {exercise.exam.year}
       </p>
 
-      <h1 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
+      <h1 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
         Exercice {exercise.exerciseNumber}
       </h1>
 
@@ -71,7 +71,7 @@ function ExerciseDetailPage() {
         </span>
       </div>
 
-      <section className="mt-6 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+      <section className="mt-8 bg-white">
         <h2 className="text-base font-semibold text-slate-900 sm:text-lg">
           Énoncé
         </h2>
@@ -88,7 +88,7 @@ function ExerciseDetailPage() {
         )}
       </section>
 
-      <section className="mt-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+      <section className="mt-10 rounded-sm border border-slate-200 bg-white p-4 sm:p-6">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <h2 className="text-base font-semibold text-slate-900 sm:text-lg">
             Correction

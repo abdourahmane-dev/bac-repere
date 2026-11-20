@@ -49,9 +49,9 @@ function ExercisesPage() {
     <section>
       <Link
         to={editSearch}
-        className="text-sm font-medium text-blue-700 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+        className="text-sm font-medium text-blue-700 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
       >
-        ← Modifier la recherche
+        Modifier la recherche
       </Link>
 
       <h1 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">

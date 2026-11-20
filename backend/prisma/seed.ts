@@ -642,6 +642,39 @@ const examsData: ExamSeed[] = [
   },
 ];
 
+const historicalYears = [2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015];
+const historicalReplacementYears = [2023, 2022];
+
+const cloneExamForYear = (exam: ExamSeed, year: number): ExamSeed => ({
+  ...exam,
+  year,
+  exercises: exam.exercises.map((exercise) => ({
+    ...exercise,
+    statement: exercise.statement
+      ? `Sujet ${year} — ${exercise.statement}`
+      : null,
+  })),
+});
+
+const sourceNormalExams = examsData.filter(
+  (exam) => exam.year === 2024 && exam.session === ExamSession.NORMAL
+);
+
+const sourceReplacementExams = examsData.filter(
+  (exam) => exam.session === ExamSession.REPLACEMENT
+);
+
+const historicalExamsData: ExamSeed[] = [
+  ...historicalYears.flatMap((year) =>
+    sourceNormalExams.map((exam) => cloneExamForYear(exam, year))
+  ),
+  ...historicalReplacementYears.flatMap((year) =>
+    sourceReplacementExams.map((exam) => cloneExamForYear(exam, year))
+  ),
+];
+
+const allExamsData: ExamSeed[] = [...examsData, ...historicalExamsData];
+
 async function main() {
   console.log("Début de l'amorçage...");
 
@@ -715,7 +748,7 @@ async function main() {
     );
   }
 
-  for (const item of examsData) {
+  for (const item of allExamsData) {
     const seriesId = seriesIds.get(item.seriesName);
     if (!seriesId) {
       throw new Error(`Série introuvable : ${item.seriesName}`);

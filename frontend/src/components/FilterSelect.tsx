@@ -26,7 +26,7 @@ function FilterSelect({
 }: FilterSelectProps) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-sm font-medium text-slate-700">
+      <label htmlFor={id} className="text-xs font-semibold tracking-wide uppercase">
         {label}
       </label>
       <select
@@ -37,7 +37,7 @@ function FilterSelect({
           const nextValue = event.target.value
           onChange(nextValue === '' ? null : Number(nextValue))
         }}
-        className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-900 shadow-sm transition-colors focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500"
+        className="min-h-12 w-full rounded-xl border border-white/20 bg-white px-3.5 py-3 text-base text-slate-900 shadow-sm transition-colors focus:border-white focus:ring-2 focus:ring-white/40 focus:outline-none disabled:cursor-not-allowed disabled:bg-white disabled:text-slate-500 disabled:opacity-60"
       >
         <option value="">{loading ? 'Chargement…' : placeholder}</option>
         {options.map((option) => (

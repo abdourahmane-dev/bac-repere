@@ -35,20 +35,20 @@ function SearchForm() {
 
   return (
     <form
-      className="mt-6 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6"
+      className="mt-8 text-white"
       onSubmit={(event) => {
         event.preventDefault()
         submit()
       }}
     >
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-[1fr_1fr_1fr_auto] lg:items-end">
         <FilterSelect
           id="series"
           label="Série"
           placeholder={
             !loadingSeries && series.length === 0
               ? 'Aucune série disponible'
-              : 'Choisir une série'
+              : 'Choisir votre série'
           }
           value={selectedSeriesId}
           options={seriesOptions}
@@ -62,7 +62,7 @@ function SearchForm() {
           label="Matière"
           placeholder={
             selectedSeriesId === null
-              ? "Choisissez d'abord une série"
+              ? "Choisissez d'abord votre série"
               : !loadingSubjects && subjects.length === 0
                 ? 'Aucune matière disponible'
                 : 'Choisir une matière'
@@ -96,29 +96,24 @@ function SearchForm() {
           loading={loadingTopics}
           onChange={handleTopicChange}
         />
+
+        <button
+          type="submit"
+          disabled={!canSearch}
+          className="min-h-12 w-full rounded-xl border border-transparent bg-white px-6 py-3 text-base font-semibold text-blue-800 shadow-sm transition-colors hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:border-white/20 disabled:bg-white/10 disabled:text-blue-200 disabled:shadow-none sm:col-span-3 lg:col-span-1 lg:w-auto"
+        >
+          Rechercher
+        </button>
       </div>
 
       {error && (
         <p
           role="alert"
-          className="mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700"
+          className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
         >
           {error}
         </p>
       )}
-
-      <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs text-slate-500 sm:text-sm">
-          Choisissez les trois filtres pour lancer la recherche.
-        </p>
-        <button
-          type="submit"
-          disabled={!canSearch}
-          className="min-h-11 w-full rounded-lg bg-blue-700 px-5 py-2.5 text-base font-medium text-white transition-colors hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-600 sm:w-auto"
-        >
-          Rechercher
-        </button>
-      </div>
     </form>
   )
 }
