@@ -1,12 +1,13 @@
 import { useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useLocation, useParams } from 'react-router-dom'
 import { sessionLabels } from '../features/exercises/sessionLabels'
 import { useExercise } from '../features/exercises/useExercise'
+import { parseId } from '../utils/parseId'
 
 function ExerciseDetailPage() {
   const { exerciseId } = useParams()
-  const parsedId = Number(exerciseId)
-  const id = Number.isInteger(parsedId) && parsedId > 0 ? parsedId : null
+  const location = useLocation()
+  const id = parseId(exerciseId)
 
   const { exercise, loading, error } = useExercise(id)
   const [showCorrection, setShowCorrection] = useState(false)
@@ -44,17 +45,24 @@ function ExerciseDetailPage() {
     notion: String(exercise.topic.id),
   })
 
+  const fromExercises = location.state?.fromExercises
+  const returnTo =
+    typeof fromExercises === 'string'
+      ? fromExercises
+      : `/exercices?${resultsParams.toString()}`
+
   return (
     <section className="max-w-3xl">
       <Link
-        to={`/exercices?${resultsParams.toString()}`}
-        className="text-sm font-medium text-blue-700 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+        to={returnTo}
+        state={{ restoreExercisesScroll: true }}
+        className="text-sm cursor-pointer font-medium text-blue-700 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
       >
         Retour aux exercices
       </Link>
 
       <p className="mt-6 text-sm font-medium text-blue-700">
-        BAC {exercise.exam.series.name} | {exercise.exam.subject.name} | {' '}
+        BAC {exercise.exam.series.name} | {exercise.exam.subject.name} |{' '}
         {exercise.exam.year}
       </p>
 
@@ -97,12 +105,10 @@ function ExerciseDetailPage() {
           {exercise.correction && (
             <button
               type="button"
-              onClick={() =>
-                setShowCorrection(prev => !prev)
-              }
+              onClick={() => setShowCorrection((prev) => !prev)}
               aria-expanded={showCorrection}
               aria-controls="correction-content"
-              className="min-h-11 rounded-lg border border-blue-700 px-4 py-2 text-sm font-medium text-blue-700 transition-colors hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+              className="min-h-11 cursor-pointer rounded-lg border border-blue-700 px-4 py-2 text-sm font-medium text-blue-700 transition-colors hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
             >
               {showCorrection ? 'Masquer la correction' : 'Voir la correction'}
             </button>

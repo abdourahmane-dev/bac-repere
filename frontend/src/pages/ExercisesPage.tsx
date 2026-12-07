@@ -1,6 +1,13 @@
-import { Link, Navigate, useSearchParams } from 'react-router-dom'
+import { useLayoutEffect } from 'react'
+import {
+  Link,
+  Navigate,
+  useLocation,
+  useSearchParams,
+} from 'react-router-dom'
 import Pagination from '../components/Pagination'
 import ExerciseList from '../features/exercises/ExerciseList'
+import { takeExercisesScroll } from '../features/exercises/scrollRestoration'
 import { useExerciseFilters } from '../features/exercises/useExerciseFilters'
 import { useExercises } from '../features/exercises/useExercises'
 
@@ -9,6 +16,19 @@ function ExercisesPage() {
   const { exercises, pagination, loading, error, hasSearch, goToPage } =
     useExercises()
   const [searchParams] = useSearchParams()
+  const location = useLocation()
+
+  useLayoutEffect(() => {
+    if (loading || !location.state?.restoreExercisesScroll) {
+      return
+    }
+
+    const scrollY = takeExercisesScroll()
+
+    if (scrollY !== null) {
+      window.scrollTo(0, scrollY)
+    }
+  }, [loading, location.state])
 
   const selectedSeries = filters.series.find(
     (item) => item.id === filters.selectedSeriesId,
@@ -86,12 +106,7 @@ function ExercisesPage() {
 
       {!loading && !error && pagination && pagination.total > 0 && (
         <>
-          <ExerciseList
-            exercises={exercises}
-            seriesName={selectedSeries?.name}
-            subjectName={selectedSubject?.name}
-            topicName={selectedTopic?.name}
-          />
+          <ExerciseList exercises={exercises} />
 
           {pagination.totalPages > 1 && (
             <Pagination

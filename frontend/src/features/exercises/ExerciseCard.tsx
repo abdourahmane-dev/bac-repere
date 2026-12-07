@@ -1,15 +1,15 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import type { ExerciseSummary } from '../../api/exercisesApi'
+import { saveExercisesScroll } from './scrollRestoration'
 import { sessionLabels } from './sessionLabels'
 
 type ExerciseCardProps = {
   exercise: ExerciseSummary
-  seriesName?: string
-  subjectName?: string
-  topicName?: string
 }
 
 function ExerciseCard({ exercise }: ExerciseCardProps) {
+  const location = useLocation()
+
   return (
     <article className="py-4 sm:py-5">
       <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -37,6 +37,8 @@ function ExerciseCard({ exercise }: ExerciseCardProps) {
 
       <Link
         to={`/exercices/${exercise.id}`}
+        state={{ fromExercises: `${location.pathname}${location.search}` }}
+        onClick={saveExercisesScroll}
         className="mt-4 inline-flex min-h-11 items-center rounded-lg border border-blue-700 px-4 py-2 text-sm font-medium text-blue-700 transition-colors hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
       >
         Ouvrir l'exercice
@@ -45,4 +47,4 @@ function ExerciseCard({ exercise }: ExerciseCardProps) {
   )
 }
 
-export default ExerciseCard
+export default ExerciseCard;

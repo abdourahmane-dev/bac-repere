@@ -14,9 +14,9 @@ function Layout() {
           <Link
             to="/"
             onClick={() => setIsMenuOpen(false)}
-            className="rounded-sm text-lg font-semibold tracking-tight text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
+            className="rounded-sm text-xl font-bold tracking-tight text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
           >
-            BacRepère
+            Bac<span className="text-blue-700">Repère</span>
           </Link>
 
           <div className="hidden items-center gap-6 md:flex">
@@ -31,20 +31,20 @@ function Layout() {
                   </Link>
                 </li>
                 <li>
-                  <a
-                    href="/#a-propos"
+                  <Link
+                    to="/a-propos"
                     className="rounded-md px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
                   >
                     À propos
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a
-                    href="mailto:2088abdoulba@gmail.com"
+                  <Link
+                    to="/contact"
                     className="rounded-md px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
                   >
                     Contact
-                  </a>
+                  </Link>
                 </li>
               </ul>
             </nav>
@@ -69,39 +69,36 @@ function Layout() {
         {isMenuOpen && (
           <div
             id="mobile-navigation"
-            className="absolute inset-x-0 top-full border-t border-slate-200 bg-white shadow-lg md:hidden"
+            className="absolute top-full right-4 mt-2 w-56 rounded-xl border border-slate-200 bg-white p-2 shadow-lg sm:right-6 md:hidden"
           >
-            <nav
-              aria-label="Navigation mobile"
-              className="mx-auto w-full max-w-5xl px-4 py-2 sm:px-6"
-            >
-              <ul className="divide-y divide-slate-100">
+            <nav aria-label="Navigation mobile">
+              <ul className="flex flex-col gap-1">
                 <li>
                   <Link
                     to="/"
                     onClick={() => setIsMenuOpen(false)}
-                    className="block py-3 text-base font-medium text-slate-700 transition-colors hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                    className="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
                   >
                     Accueil
                   </Link>
                 </li>
                 <li>
-                  <a
-                    href="/#a-propos"
+                  <Link
+                    to="/a-propos"
                     onClick={() => setIsMenuOpen(false)}
-                    className="block py-3 text-base font-medium text-slate-700 transition-colors hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                    className="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
                   >
                     À propos
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a
-                    href="mailto:2088abdoulba@gmail.com"
+                  <Link
+                    to="/contact"
                     onClick={() => setIsMenuOpen(false)}
-                    className="block py-3 text-base font-medium text-slate-700 transition-colors hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                    className="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
                   >
                     Contact
-                  </a>
+                  </Link>
                 </li>
               </ul>
             </nav>
@@ -149,20 +146,20 @@ function Layout() {
                 </Link>
               </li>
               <li>
-                <a
-                  href="/#a-propos"
+                <Link
+                  to="/a-propos"
                   className="text-slate-600 transition-colors hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
                 >
                   À propos
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="mailto:2088abdoulba@gmail.com"
+                <Link
+                  to="/contact"
                   className="text-slate-600 transition-colors hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
                 >
                   Contact
-                </a>
+                </Link>
               </li>
             </ul>
           </nav>

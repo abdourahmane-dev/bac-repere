@@ -6,16 +6,7 @@ import {
 } from '../../api/exercisesApi'
 import type { Pagination } from '../../config/apiClient'
 import { getErrorMessage } from '../../utils/getErrorMessage'
-
-const parseId = (value: string | null) => {
-  if (value === null) {
-    return null
-  }
-
-  const id = Number(value)
-
-  return Number.isInteger(id) && id > 0 ? id : null
-}
+import { parseId } from '../../utils/parseId'
 
 type ExerciseQueryResult = {
   key: string

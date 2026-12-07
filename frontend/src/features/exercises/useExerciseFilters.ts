@@ -1,27 +1,36 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { getSeries, type Series } from '../../api/seriesApi'
-import { getSubjectsBySeries, type Subject } from '../../api/subjectsApi'
-import { getTopicsBySubject, type Topic } from '../../api/topicsApi'
-import { getErrorMessage } from '../../utils/getErrorMessage'
+import { getSeries } from '../../api/seriesApi'
+import { getSubjectsBySeries } from '../../api/subjectsApi'
+import { getTopicsBySubject } from '../../api/topicsApi'
+import { useApiList } from '../../hooks/useApiList'
+import { parseId } from '../../utils/parseId'
 
-const parseId = (value: string | null) => {
-  if (value === null) {
-    return null
+const loadSeries = () => getSeries()
+
+const loadSubjects = (key: string) => getSubjectsBySeries(Number(key))
+
+const loadTopics = (key: string) => {
+  const [seriesId, subjectId] = key.split(':').map(Number)
+
+  return getTopicsBySubject(seriesId, subjectId)
+}
+
+const resolveSelectedId = <T extends { id: number }>(
+  selectedId: number | null,
+  items: T[],
+  loading: boolean,
+) => {
+  if (selectedId === null || loading) {
+    return selectedId
   }
 
-  const id = Number(value)
-
-  return Number.isInteger(id) && id > 0 ? id : null
+  return items.some((item) => item.id === selectedId) ? selectedId : null
 }
 
 export function useExerciseFilters() {
   const navigate = useNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
-
-  const [series, setSeries] = useState<Series[]>([])
-  const [subjects, setSubjects] = useState<Subject[]>([])
-  const [topics, setTopics] = useState<Topic[]>([])
 
   const [selectedSeriesId, setSelectedSeriesId] = useState<number | null>(() =>
     parseId(searchParams.get('serie')),
@@ -33,158 +42,42 @@ export function useExerciseFilters() {
     parseId(searchParams.get('notion')),
   )
 
-  const [loadingSeries, setLoadingSeries] = useState(true)
-  const [loadingSubjects, setLoadingSubjects] = useState(false)
-  const [loadingTopics, setLoadingTopics] = useState(false)
+  const series = useApiList('series', loadSeries)
+  const validSeriesId = resolveSelectedId(
+    selectedSeriesId,
+    series.items,
+    series.loading,
+  )
 
-  const [seriesError, setSeriesError] = useState<string | null>(null)
-  const [subjectsError, setSubjectsError] = useState<string | null>(null)
-  const [topicsError, setTopicsError] = useState<string | null>(null)
+  const subjects = useApiList(
+    validSeriesId === null ? null : String(validSeriesId),
+    loadSubjects,
+  )
+  const validSubjectId = resolveSelectedId(
+    selectedSubjectId,
+    subjects.items,
+    subjects.loading,
+  )
 
-  useEffect(() => {
-    let cancelled = false
-
-    setLoadingSeries(true)
-    setSeriesError(null)
-
-    getSeries()
-      .then((data) => {
-        if (cancelled) {
-          return
-        }
-
-        setSeries(data)
-        setSelectedSeriesId((current) =>
-          current !== null && data.some((item) => item.id === current)
-            ? current
-            : null,
-        )
-      })
-      .catch((error: unknown) => {
-        if (cancelled) {
-          return
-        }
-
-        setSeries([])
-        setSeriesError(getErrorMessage(error))
-      })
-      .finally(() => {
-        if (!cancelled) {
-          setLoadingSeries(false)
-        }
-      })
-
-    return () => {
-      cancelled = true
-    }
-  }, [])
-
-  useEffect(() => {
-    if (selectedSeriesId === null) {
-      setSubjects([])
-      setSubjectsError(null)
-      return
-    }
-
-    let cancelled = false
-
-    setLoadingSubjects(true)
-    setSubjectsError(null)
-
-    getSubjectsBySeries(selectedSeriesId)
-      .then((data) => {
-        if (cancelled) {
-          return
-        }
-
-        setSubjects(data)
-        setSelectedSubjectId((current) =>
-          current !== null && data.some((item) => item.id === current)
-            ? current
-            : null,
-        )
-      })
-      .catch((error: unknown) => {
-        if (cancelled) {
-          return
-        }
-
-        setSubjects([])
-        setSelectedSubjectId(null)
-        setSubjectsError(getErrorMessage(error))
-      })
-      .finally(() => {
-        if (!cancelled) {
-          setLoadingSubjects(false)
-        }
-      })
-
-    return () => {
-      cancelled = true
-    }
-  }, [selectedSeriesId])
-
-  useEffect(() => {
-    if (selectedSeriesId === null || selectedSubjectId === null) {
-      setTopics([])
-      setTopicsError(null)
-      return
-    }
-
-    let cancelled = false
-
-    setLoadingTopics(true)
-    setTopicsError(null)
-
-    getTopicsBySubject(selectedSeriesId, selectedSubjectId)
-      .then((data) => {
-        if (cancelled) {
-          return
-        }
-
-        setTopics(data)
-        setSelectedTopicId((current) =>
-          current !== null && data.some((item) => item.id === current)
-            ? current
-            : null,
-        )
-      })
-      .catch((error: unknown) => {
-        if (cancelled) {
-          return
-        }
-
-        setTopics([])
-        setSelectedTopicId(null)
-        setTopicsError(getErrorMessage(error))
-      })
-      .finally(() => {
-        if (!cancelled) {
-          setLoadingTopics(false)
-        }
-      })
-
-    return () => {
-      cancelled = true
-    }
-  }, [selectedSeriesId, selectedSubjectId])
+  const topics = useApiList(
+    validSeriesId !== null && validSubjectId !== null
+      ? `${validSeriesId}:${validSubjectId}`
+      : null,
+    loadTopics,
+  )
+  const validTopicId = resolveSelectedId(
+    selectedTopicId,
+    topics.items,
+    topics.loading,
+  )
 
   useEffect(() => {
     const handlePopState = () => {
       const params = new URLSearchParams(window.location.search)
-      const seriesId = parseId(params.get('serie'))
-      const subjectId = parseId(params.get('matiere'))
 
-      setSelectedSeriesId(seriesId)
-      setSelectedSubjectId(subjectId)
+      setSelectedSeriesId(parseId(params.get('serie')))
+      setSelectedSubjectId(parseId(params.get('matiere')))
       setSelectedTopicId(parseId(params.get('notion')))
-      setSubjects([])
-      setTopics([])
-      setSeriesError(null)
-      setSubjectsError(null)
-      setTopicsError(null)
-      setLoadingSubjects(seriesId !== null)
-      setLoadingTopics(subjectId !== null)
     }
 
     window.addEventListener('popstate', handlePopState)
@@ -204,21 +97,12 @@ export function useExerciseFilters() {
     setSelectedSeriesId(seriesId)
     setSelectedSubjectId(null)
     setSelectedTopicId(null)
-    setSubjects([])
-    setTopics([])
-    setSubjectsError(null)
-    setTopicsError(null)
-    setLoadingSubjects(seriesId !== null)
-    setLoadingTopics(false)
     clearSubmittedSearch()
   }
 
   const handleSubjectChange = (subjectId: number | null) => {
     setSelectedSubjectId(subjectId)
     setSelectedTopicId(null)
-    setTopics([])
-    setTopicsError(null)
-    setLoadingTopics(subjectId !== null)
     clearSubmittedSearch()
   }
 
@@ -228,41 +112,39 @@ export function useExerciseFilters() {
   }
 
   const canSearch =
-    selectedSeriesId !== null &&
-    selectedSubjectId !== null &&
-    selectedTopicId !== null
+    validSeriesId !== null &&
+    validSubjectId !== null &&
+    validTopicId !== null
 
   const submit = () => {
     if (
-      selectedSeriesId === null ||
-      selectedSubjectId === null ||
-      selectedTopicId === null
+      validSeriesId === null ||
+      validSubjectId === null ||
+      validTopicId === null
     ) {
       return
     }
 
     const params = new URLSearchParams({
-      serie: String(selectedSeriesId),
-      matiere: String(selectedSubjectId),
-      notion: String(selectedTopicId),
+      serie: String(validSeriesId),
+      matiere: String(validSubjectId),
+      notion: String(validTopicId),
     })
 
     navigate(`/exercices?${params.toString()}`)
   }
 
-  const error = seriesError ?? subjectsError ?? topicsError
-
   return {
-    series,
-    subjects,
-    topics,
-    selectedSeriesId,
-    selectedSubjectId,
-    selectedTopicId,
-    loadingSeries,
-    loadingSubjects,
-    loadingTopics,
-    error,
+    series: series.items,
+    subjects: subjects.items,
+    topics: topics.items,
+    selectedSeriesId: validSeriesId,
+    selectedSubjectId: validSubjectId,
+    selectedTopicId: validTopicId,
+    loadingSeries: series.loading,
+    loadingSubjects: subjects.loading,
+    loadingTopics: topics.loading,
+    error: series.error ?? subjects.error ?? topics.error,
     canSearch,
     handleSeriesChange,
     handleSubjectChange,

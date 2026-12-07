@@ -100,7 +100,7 @@ function SearchForm() {
         <button
           type="submit"
           disabled={!canSearch}
-          className="min-h-12 w-full rounded-xl border border-transparent bg-white px-6 py-3 text-base font-semibold text-blue-800 shadow-sm transition-colors hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:border-white/20 disabled:bg-white/10 disabled:text-blue-200 disabled:shadow-none sm:col-span-3 lg:col-span-1 lg:w-auto"
+          className="mt-4 cursor-pointer min-h-12 w-full rounded-xl border border-transparent bg-white px-6 py-3 text-base font-semibold text-blue-800 shadow-sm transition-colors hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:border-white/20 disabled:bg-white/10 disabled:text-blue-200 disabled:shadow-none sm:col-span-3 lg:col-span-1 lg:w-auto"
         >
           Rechercher
         </button>

@@ -4,7 +4,6 @@ function SearchPage() {
   return (
     <>
       <section className="relative overflow-hidden bg-linear-to-br from-blue-700 via-blue-800 to-blue-950 text-white">
-
         <div className="relative mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-14">
           <h1 className="text-[26px] text-center leading-tight font-bold tracking-tight sm:text-4xl lg:text-5xl xl:text-6xl text-white drop-shadow-sm">
             Révisez le Baccalauréat
@@ -17,14 +16,10 @@ function SearchPage() {
       </section>
 
       <section id="a-propos" className="relative overflow-hidden bg-white">
-
         <div className="relative mx-auto w-full max-w-3xl px-4 py-12 text-center sm:px-6 sm:py-20">
-
           <h2 className="mx-auto max-w-2xl text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
             Retrouve les exercices du{' '}
-            <span className="bg-linear-to-r from-blue-700 to-sky-500 bg-clip-text text-transparent">
-              Bac
-            </span>
+            <span className="text-blue-700">Bac</span>
           </h2>
 
           <p className="mx-auto mt-6 max-w-xl text-lg leading-8 text-slate-600 sm:text-xl sm:leading-9">
@@ -33,19 +28,16 @@ function SearchPage() {
             issus des anciennes épreuves, classés par série, matière et notion,
             pour faciliter les révisions et l'entraînement.
           </p>
-
         </div>
       </section>
 
-      <section
-        className="border-t border-blue-100 bg-blue-50"
-      >
+      <section className="border-t border-blue-100 bg-blue-50">
         <div className="mx-auto w-full max-w-4xl px-4 py-14 sm:px-6 sm:py-20">
           <h2
             id="how-it-works-title"
             className="text-center text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl"
           >
-            Comment trouver les exerices ?
+            Comment trouver les exercices ?
           </h2>
 
           <div className="relative mt-12">
@@ -56,7 +48,7 @@ function SearchPage() {
 
             <ol className="relative grid gap-8 md:grid-cols-3 md:gap-6">
               <li className="flex flex-col items-center text-center">
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-600 text-base font-semibold text-white shadow-sm ring-4 ring-blue-50">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-700 text-base font-semibold text-white shadow-sm ring-4 ring-blue-100">
                   01
                 </span>
                 <h3 className="mt-4 text-base font-semibold text-slate-900 sm:text-lg">
@@ -68,7 +60,7 @@ function SearchPage() {
               </li>
 
               <li className="flex flex-col items-center text-center">
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-600 text-base font-semibold text-white shadow-sm ring-4 ring-blue-50">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-700 text-base font-semibold text-white shadow-sm ring-4 ring-blue-100">
                   02
                 </span>
                 <h3 className="mt-4 text-base font-semibold text-slate-900 sm:text-lg">
@@ -80,14 +72,14 @@ function SearchPage() {
               </li>
 
               <li className="flex flex-col items-center text-center">
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-600 text-base font-semibold text-white shadow-sm ring-4 ring-blue-50">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-700 text-base font-semibold text-white shadow-sm ring-4 ring-blue-100">
                   03
                 </span>
                 <h3 className="mt-4 text-base font-semibold text-slate-900 sm:text-lg">
                   Choisis une notion
                 </h3>
                 <p className="mt-2 max-w-xs text-sm leading-6 text-slate-600">
-                  Choisis une notion pour retrouver les exercices du Bac qui lui correspondent
+                  Choisis une notion pour retrouver les exercices qui lui correspondent
                 </p>
               </li>
             </ol>
