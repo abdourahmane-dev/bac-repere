@@ -1,5 +1,6 @@
+import ErrorAlert from '../../components/ErrorAlert'
 import FilterSelect, { type FilterOption } from '../../components/FilterSelect'
-import { useExerciseFilters } from './useExerciseFilters'
+import { useExerciseFilters } from './hooks/useExerciseFilters'
 
 function SearchForm() {
   const {
@@ -14,6 +15,7 @@ function SearchForm() {
     loadingTopics,
     error,
     canSearch,
+    retry,
     handleSeriesChange,
     handleSubjectChange,
     handleTopicChange,
@@ -107,12 +109,7 @@ function SearchForm() {
       </div>
 
       {error && (
-        <p
-          role="alert"
-          className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
-        >
-          {error}
-        </p>
+        <ErrorAlert message={error} onRetry={retry} className="mt-4" />
       )}
     </form>
   )

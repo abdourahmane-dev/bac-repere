@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { getErrorMessage } from '../utils/getErrorMessage'
+import { getErrorMessage } from '../../../utils/getErrorMessage'
 
 type ApiListResult<T> = {
   key: string
@@ -12,6 +12,7 @@ export function useApiList<T>(
   load: (key: string) => Promise<T[]>,
 ) {
   const [result, setResult] = useState<ApiListResult<T> | null>(null)
+  const [retryCount, setRetryCount] = useState(0)
 
   useEffect(() => {
     if (key === null) {
@@ -35,13 +36,23 @@ export function useApiList<T>(
     return () => {
       cancelled = true
     }
-  }, [key, load])
+  }, [key, load, retryCount])
 
   const isCurrent = key !== null && result?.key === key
+
+  const retry = () => {
+    if (key === null) {
+      return
+    }
+
+    setResult(null)
+    setRetryCount((count) => count + 1)
+  }
 
   return {
     items: isCurrent ? result.items : [],
     loading: key !== null && !isCurrent,
     error: isCurrent ? result.error : null,
+    retry,
   }
 }

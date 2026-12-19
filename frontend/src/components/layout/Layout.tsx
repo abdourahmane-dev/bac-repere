@@ -1,11 +1,20 @@
 import { Menu, X } from 'lucide-react'
-import { useState } from 'react'
+import { useLayoutEffect, useState } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 
 function Layout() {
-  const { pathname } = useLocation()
+  const location = useLocation()
+  const { pathname } = location
   const isHome = pathname === '/'
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+
+  useLayoutEffect(() => {
+    if (location.state?.restoreExercisesScroll) {
+      return
+    }
+
+    window.scrollTo(0, 0)
+  }, [location])
 
   return (
     <div className="flex min-h-svh flex-col text-slate-900">
@@ -36,14 +45,6 @@ function Layout() {
                     className="rounded-md px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
                   >
                     À propos
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/contact"
-                    className="rounded-md px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-                  >
-                    Contact
                   </Link>
                 </li>
               </ul>
@@ -89,15 +90,6 @@ function Layout() {
                     className="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
                   >
                     À propos
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/contact"
-                    onClick={() => setIsMenuOpen(false)}
-                    className="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-                  >
-                    Contact
                   </Link>
                 </li>
               </ul>
@@ -151,14 +143,6 @@ function Layout() {
                   className="text-slate-600 transition-colors hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
                 >
                   À propos
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/contact"
-                  className="text-slate-600 transition-colors hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
-                >
-                  Contact
                 </Link>
               </li>
             </ul>

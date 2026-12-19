@@ -415,6 +415,30 @@ const examsData: ExamSeed[] = [
           "Introduction, thèse sur la fonction critique de la littérature, antithèse sur l'art pour l'art, synthèse sur la responsabilité de l'écrivain.",
       },
       {
+        exerciseNumber: 4,
+        topicName: "Dissertation",
+        statement:
+          "La poésie doit-elle nécessairement être engagée pour être utile ?",
+        correction:
+          "Discuter l'utilité sociale de la poésie, la liberté esthétique et les différentes formes d'engagement poétique.",
+      },
+      {
+        exerciseNumber: 5,
+        topicName: "Dissertation",
+        statement:
+          "Le théâtre est-il d'abord un lieu de divertissement ou de réflexion ?",
+        correction:
+          "Montrer que le théâtre peut divertir et faire réfléchir, puis discuter la fonction critique et morale de la représentation.",
+      },
+      {
+        exerciseNumber: 6,
+        topicName: "Dissertation",
+        statement:
+          "L'écrivain a-t-il le devoir de parler au nom de ceux qui ne peuvent pas le faire ?",
+        correction:
+          "Analyser la responsabilité de l'écrivain, les risques de la parole à la place de l'autre et la dimension politique de la littérature.",
+      },
+      {
         exerciseNumber: 3,
         topicName: "Résumé de texte",
         statement:

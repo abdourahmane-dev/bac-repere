@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
+import ErrorAlert from '../components/ErrorAlert'
 import { sessionLabels } from '../features/exercises/sessionLabels'
-import { useExercise } from '../features/exercises/useExercise'
+import { useExercise } from '../features/exercises/hooks/useExercise'
 import { parseId } from '../utils/parseId'
 
 function ExerciseDetailPage() {
@@ -9,7 +10,7 @@ function ExerciseDetailPage() {
   const location = useLocation()
   const id = parseId(exerciseId)
 
-  const { exercise, loading, error } = useExercise(id)
+  const { exercise, loading, error, notFound, retry } = useExercise(id)
   const [showCorrection, setShowCorrection] = useState(false)
 
   if (loading) {
@@ -20,57 +21,78 @@ function ExerciseDetailPage() {
     )
   }
 
-  if (!exercise) {
+  const fromExercises =
+    typeof location.state?.fromExercises === 'string'
+      ? location.state.fromExercises
+      : null
+  const resultsParams = exercise
+    ? new URLSearchParams({
+        serie: String(exercise.exam.series.id),
+        matiere: String(exercise.exam.subject.id),
+        notion: String(exercise.topic.id),
+      })
+    : null
+  const returnTo =
+    fromExercises ??
+    (resultsParams ? `/exercices?${resultsParams.toString()}` : '/')
+  const hasExercisesReturn = fromExercises !== null || resultsParams !== null
+
+  const backLink = (
+    <Link
+      to={returnTo}
+      state={
+        hasExercisesReturn ? { restoreExercisesScroll: true } : undefined
+      }
+      className="text-sm cursor-pointer font-medium text-blue-700 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+    >
+      {hasExercisesReturn ? 'Retour aux exercices' : 'Retour à la recherche'}
+    </Link>
+  )
+
+  if (notFound) {
     return (
       <section>
-        <Link
-          to="/"
-          className="text-sm font-medium text-blue-700 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
-        >
-          Retour à la recherche
-        </Link>
+        {backLink}
         <h1 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
           Exercice introuvable
         </h1>
         <p className="mt-2 text-sm text-slate-600 sm:text-base">
-          {error ?? "L'exercice demandé n'existe pas ou n'est plus disponible."}
+          L'exercice demandé n'existe pas ou n'est plus disponible.
         </p>
       </section>
     )
   }
 
-  const resultsParams = new URLSearchParams({
-    serie: String(exercise.exam.series.id),
-    matiere: String(exercise.exam.subject.id),
-    notion: String(exercise.topic.id),
-  })
-
-  const fromExercises = location.state?.fromExercises
-  const returnTo =
-    typeof fromExercises === 'string'
-      ? fromExercises
-      : `/exercices?${resultsParams.toString()}`
+  if (!exercise) {
+    return (
+      <section>
+        {backLink}
+        <h1 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
+          Impossible de charger l'exercice
+        </h1>
+        <ErrorAlert
+          message={error ?? 'Une erreur est survenue.'}
+          onRetry={retry}
+          className="mt-3"
+        />
+      </section>
+    )
+  }
 
   return (
     <section className="max-w-3xl">
-      <Link
-        to={returnTo}
-        state={{ restoreExercisesScroll: true }}
-        className="text-sm cursor-pointer font-medium text-blue-700 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
-      >
-        Retour aux exercices
-      </Link>
+      {backLink}
 
-      <p className="mt-6 text-sm font-medium text-blue-700">
-        BAC {exercise.exam.series.name} | {exercise.exam.subject.name} |{' '}
+      <p className="mt-8 text-sm text-slate-600">
+        Bac {exercise.exam.series.name} · {exercise.exam.subject.name} ·{' '}
         {exercise.exam.year}
       </p>
 
-      <h1 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
+      <h1 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
         Exercice {exercise.exerciseNumber}
       </h1>
 
-      <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
+      <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
         <span className="rounded-full bg-blue-50 px-2.5 py-1 font-medium text-blue-700">
           {exercise.topic.name}
         </span>
@@ -79,7 +101,7 @@ function ExerciseDetailPage() {
         </span>
       </div>
 
-      <section className="mt-8 bg-white">
+      <section className="mt-10 bg-white">
         <h2 className="text-base font-semibold text-slate-900 sm:text-lg">
           Énoncé
         </h2>

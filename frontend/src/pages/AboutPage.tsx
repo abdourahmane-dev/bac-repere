@@ -1,5 +1,3 @@
-import { Link } from 'react-router-dom'
-
 function AboutPage() {
   return (
     <article className="max-w-3xl">
@@ -69,21 +67,6 @@ function AboutPage() {
         </p>
       </section>
 
-      <section className="mt-10 rounded-xl border border-slate-200 p-5 sm:p-6">
-        <h2 className="text-lg font-semibold text-slate-900">
-          Une question ou une remarque ?
-        </h2>
-        <p className="mt-3 text-sm leading-6 text-slate-600 sm:text-base">
-          Pour signaler une erreur, proposer un exercice ou simplement échanger
-          sur BacRepère, vous pouvez nous contacter.
-        </p>
-        <Link
-          to="/contact"
-          className="mt-5 inline-flex min-h-11 items-center rounded-lg border border-blue-700 px-4 py-2 text-sm font-medium text-blue-700 transition-colors hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
-        >
-          Nous contacter
-        </Link>
-      </section>
     </article>
   )
 }

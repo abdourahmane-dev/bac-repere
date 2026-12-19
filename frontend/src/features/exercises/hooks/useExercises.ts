@@ -3,10 +3,10 @@ import { useSearchParams } from 'react-router-dom'
 import {
   getExercises,
   type ExerciseSummary,
-} from '../../api/exercisesApi'
-import type { Pagination } from '../../config/apiClient'
-import { getErrorMessage } from '../../utils/getErrorMessage'
-import { parseId } from '../../utils/parseId'
+} from '../../../api/exercisesApi'
+import type { Pagination } from '../../../config/apiClient'
+import { getErrorMessage } from '../../../utils/getErrorMessage'
+import { parseId } from '../../../utils/parseId'
 
 type ExerciseQueryResult = {
   key: string
@@ -31,6 +31,7 @@ export function useExercises() {
     : null
 
   const [result, setResult] = useState<ExerciseQueryResult | null>(null)
+  const [retryCount, setRetryCount] = useState(0)
 
   useEffect(() => {
     if (
@@ -73,9 +74,14 @@ export function useExercises() {
     return () => {
       cancelled = true
     }
-  }, [requestKey, seriesId, subjectId, topicId, page])
+  }, [requestKey, seriesId, subjectId, topicId, page, retryCount])
 
   const isCurrent = result !== null && result.key === requestKey
+
+  const retry = () => {
+    setResult(null)
+    setRetryCount((count) => count + 1)
+  }
 
   const goToPage = (nextPage: number) => {
     if (nextPage < 1 || nextPage === page) {
@@ -100,5 +106,6 @@ export function useExercises() {
     error: isCurrent ? result.error : null,
     hasSearch,
     goToPage,
+    retry,
   }
 }

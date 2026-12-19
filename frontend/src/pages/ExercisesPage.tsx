@@ -5,15 +5,16 @@ import {
   useLocation,
   useSearchParams,
 } from 'react-router-dom'
+import ErrorAlert from '../components/ErrorAlert'
 import Pagination from '../components/Pagination'
 import ExerciseList from '../features/exercises/ExerciseList'
 import { takeExercisesScroll } from '../features/exercises/scrollRestoration'
-import { useExerciseFilters } from '../features/exercises/useExerciseFilters'
-import { useExercises } from '../features/exercises/useExercises'
+import { useExerciseFilters } from '../features/exercises/hooks/useExerciseFilters'
+import { useExercises } from '../features/exercises/hooks/useExercises'
 
 function ExercisesPage() {
   const filters = useExerciseFilters()
-  const { exercises, pagination, loading, error, hasSearch, goToPage } =
+  const { exercises, pagination, loading, error, hasSearch, goToPage, retry } =
     useExercises()
   const [searchParams] = useSearchParams()
   const location = useLocation()
@@ -86,20 +87,13 @@ function ExercisesPage() {
           <p className="text-sm text-slate-600">Recherche des exercices…</p>
         )}
 
-        {error && (
-          <p
-            role="alert"
-            className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700"
-          >
-            {error}
-          </p>
-        )}
+        {error && <ErrorAlert message={error} onRetry={retry} />}
 
         {!loading && !error && pagination && (
           <p className="text-sm text-slate-600">
-            {pagination.total === 0
-              ? 'Aucun exercice trouvé pour ces critères.'
-              : `${pagination.total} exercice${pagination.total > 1 ? 's' : ''} trouvé${pagination.total > 1 ? 's' : ''}.`}
+            {pagination.total === 0 && (
+              'Aucun exercice trouvé pour ces critères.'
+            )}
           </p>
         )}
       </div>
